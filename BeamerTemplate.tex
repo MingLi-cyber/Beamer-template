@@ -1,0 +1,437 @@
+\documentclass[mathserif,envcountsect,compress,11pt,aspectratio=169]{beamer}
+\usepackage{cases}
+\usepackage{amsmath}
+\usepackage{bbding,amsmath,amsfonts,amssymb,pifont,cases,pgf,picins,hyperref,color}
+
+\definecolor{blue}{rgb}{0.0, 0.0, 1.0}
+\definecolor{firebrick}{rgb}{0.7, 0.13, 0.13}
+
+
+\defbeamertemplate{footline}{my footline}{
+\begin{beamercolorbox}[wd=0.96\textwidth]{footlinecolor}
+
+\qquad \qquad \rule{0.9\textwidth}{0.4pt}
+
+\qquad \qquad\quad Joint Sensing, Communication, and Control for Energy-Efficient UAV Collision Avoidance in Low-Altitude Environments
+\hfill
+\llap{\insertpagenumber}\quad
+\medskip
+\end{beamercolorbox}
+}
+
+
+
+\setbeamertemplate{footline}[my footline]
+
+\setbeamertemplate{navigation symbols}{}
+
+\setbeamertemplate{frametitle}[default][center]
+
+
+\setbeamertemplate{itemize items}[circle]
+
+\setbeamertemplate{caption}[numbered]
+
+
+
+\newcommand{\ee}{\mathbf{e}}
+\newcommand{\ff}{\mathbf{f}}
+
+\newcommand{\xx}{\mathbf{x}}
+\newcommand{\yy}{\mathbf{y}}
+
+\newcommand{\BB}{\mathbf{B}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\zero}{\mathbf{0}}
+
+
+\title{\Large \textbf{Joint Sensing, Communication, and Control for Energy-Efficient UAV Collision Avoidance in Low-Altitude Environments}}
+
+\author[]{
+\textbf{Presenter: LI Ming}}
+
+\institute[~$\mathbb{S}\mathbb{D}\mathbb{I}\mathbb{M}$,~~SUSTech~]{\bf Southern University of Science and Technology}
+
+
+\date[]{}
+\titlegraphic{\includegraphics[height=0.1\textwidth]{figures/aim.jpg}}
+
+\begin{document}
+
+
+
+{\setbeamertemplate{footline}{}
+
+\frame{\titlepage}}
+
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Outline}
+
+\begin{enumerate}
+    \item \textbf{Background}
+  \medskip
+  \item \textbf{Thoughts}
+  \medskip
+\end{enumerate}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Low-altitude Economy (LAE)}
+
+\begin{itemize}
+    \item \textbf{Low-altitude airspace:}  
+    Within 1000 meters above ground level.
+    
+    \medskip
+    \item \textbf{Key Applications [1, 2, 3]:}
+    \medskip
+    \begin{itemize}
+        \item Logistics delivery
+        \medskip
+        \item Emergency medical rescue
+        \medskip
+        \item Environmental monitoring
+        \medskip
+        \item Urban planning
+    \end{itemize}
+\end{itemize}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf UAVs in Cooperative ISAC Systems}
+
+\begin{itemize}
+  \item Unmanned aerial vehicles (UAVs) play a critical role in advancing cooperative ISAC systems due to [4, 5, 6]:
+  \begin{itemize}
+    \item High mobility
+    \item Flexible deployment
+    \item Favorable line-of-sight (LoS) communication links 
+  \end{itemize}
+
+  \medskip
+  \item UAVs act as airborne communication relays while performing sensing tasks:
+  \begin{itemize}
+    \item Target detection
+    \item Environmental mapping
+    \item Trajectory tracking
+  \end{itemize}
+
+  \medskip
+  \item Suitable for dynamic, infrastructure-scarce scenarios [7, 8, 9]:
+  \begin{itemize}
+    \item Disaster response
+    \item Environmental monitoring
+    \item Temporary deployments
+  \end{itemize}
+
+  \medskip
+  \item UAVs can dynamically adjust trajectories to [10, 11, 12]:
+  \begin{itemize}
+    \item Enhance air-ground link quality
+    \item Extend sensing coverage
+    \item Adapt to time-varying mission requirements and channel conditions
+  \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+\begin{frame}{\bf Two Typical Scenarios}
+
+\begin{itemize}
+  \item \textbf{UAV for BS [5-13]:}
+  
+  \medskip
+  \begin{itemize}
+  \item Enhance communication coverage of base stations
+
+  \medskip
+  \item UAV-assisted beam management for BS
+
+  \medskip
+  \item ISAC-enhanced multi-view observation
+
+  \medskip
+  \item Improved target recognition accuracy
+
+  \medskip
+  \item Cooperative trajectory optimization
+
+  \medskip
+  \item ISAC-efficient in-drone computing for real-time recognition
+  \end{itemize}
+
+  \bigskip
+  \item \textbf{BS for UAV:}
+
+  \begin{itemize}
+  
+  \medskip
+  \item UAV positioning
+
+  \medskip
+  \item Channel estimation
+
+  \medskip
+  \item Non-cooperative UAV detection
+  \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{\bf Primary Control Requirements for UAVs [14]}
+
+\begin{itemize}
+  \item \textbf{Landing and Takeoff}
+  
+  \medskip
+  \item \textbf{Controlled Movement and Hovering}
+  
+  \medskip
+  \item \textbf{In-flight Control}
+  
+  \medskip
+  \item \textbf{Collision Avoidance}
+  
+  \begin{itemize}
+    \item \textbf{Existing solutions [15, 16]:}
+    \begin{itemize}
+      \item GPS-guided navigation
+      \item Collision-avoidance sensors (infrared, pressure, height sensors)
+    \end{itemize}
+
+    \medskip
+    \item \textbf{Autonomous UAV swarm:}
+    \begin{itemize}
+      \item Distributed control \& decision-making
+      \item Each UAV as an independent communication unit
+    \end{itemize}
+
+    \medskip
+    \item \textbf{ISAC for UAVs [4]:}
+    \begin{itemize}
+      \item Position sensing
+      \item Information exchange
+      \item Swarm formation \& collision avoidance
+    \end{itemize}
+  \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Limitations \& Energy-Efficient UAV Design}
+
+\begin{itemize}
+  \item \textbf{Limitations of Vision Sensor-Based Methods [5]:}
+  \medskip
+  \begin{itemize}
+    \item Performance degradation under environmental variations
+    \medskip
+    \item Increased UAV size and weight
+    \medskip
+    \item Additional power consumption
+    \medskip
+    \item Not suitable for UAVs with limited battery capacity
+  \end{itemize}
+
+  \medskip
+  \item \textbf{Energy-Efficient UAV Design [17-19]:}
+  \medskip
+  \begin{itemize}
+    \item Flight time constrained by battery
+    \medskip
+    \item Energy efficiency prioritized in communication system design
+    \medskip
+    \item Trajectory optimization considering energy consumption and communication performance
+  \end{itemize}
+
+\end{itemize}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Conventional Approach}
+
+\begin{itemize}
+  \item \textbf{BS Position:}  
+  The horizontal position of each base station (BS) $m \in \mathcal{M}$ is denoted by:
+  \[
+  \mathbf{v}_m = (x_m, \ y_m)
+  \]
+
+  \medskip
+  \item \textbf{UAV Position:}  
+  The position of the $k$-th UAV at time slot $n$ is represented as:
+  \[
+  \mathbf{q}_k[n] = (x_k[n], \ y_k[n])
+  \]
+  with altitude:
+  \[
+  H_{\min} \leq H_k \leq H_{\max}
+  \]
+
+\end{itemize}
+
+\bigskip
+
+\textbf{Where:}
+\begin{itemize}
+  \item $\mathbf{v}_m:$ \quad Horizontal coordinates of BS $m$
+  \item $\mathbf{q}_k[n]:$ \quad Horizontal coordinates of UAV $k$ at time slot $n$
+  \item $H_k:$ \quad Altitude of UAV $k$
+  \item $H_{\min}, H_{\max}:$ \quad Minimum and maximum permissible altitudes
+\end{itemize}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Limitations of Position-Based Optimization for UAVs}
+
+\begin{itemize}
+  \item \textbf{Ignores Dynamic Constraints:}  
+  Optimized positions may violate UAV speed, acceleration, or turning limitations, causing unrealistic motion.
+
+  \medskip
+  \item \textbf{Trajectory Discontinuity:}  
+  Discrete-time position planning may lead to jumps or trajectory breaks, especially with large time steps.
+
+  \medskip
+  \item \textbf{Lack of Process Smoothness:}  
+  Position-only optimization neglects continuous control, reducing trajectory smoothness and system stability.
+
+  \medskip
+  \item \textbf{Increased Integration Complexity:}  
+  Requires extra conversion to physical control inputs (velocity, thrust), increasing system burden.
+
+\end{itemize}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf State-Space UAV Dynamic Model}
+
+The discrete-time dynamic model of the $n$-th UAV is given by:
+
+\begin{equation}
+\mathbf{x}_{k+1}^{(n)} =
+\underbrace{\begin{bmatrix} \mathbf{I}_3 & \Delta_t \mathbf{I}_3 \\ \mathbf{0}_{3\times3} & \mathbf{I}_3 \end{bmatrix}}_{\mathbf{A}} \mathbf{x}_k^{(n)} +
+\underbrace{\begin{bmatrix} \Delta_t^2/2 \, \mathbf{I}_3 \\ \Delta_t \mathbf{I}_3 \end{bmatrix}}_{\mathbf{B}} \mathbf{u}_k^{(n)}
+\end{equation}
+
+The observation model:
+
+\begin{equation}
+\mathbf{y}_{k+1}^{(n)} = \mathbf{C} \cdot \mathbf{x}_{k+1}^{(n)} + \mathbf{n}_{k+1}^{(n)}
+\end{equation}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{\bf Notations and System Interpretation}
+
+\begin{itemize}
+  \item $\mathbf{x}_k^{(n)} \in \mathbb{R}^6$: State vector of the $n$-th UAV (positions and velocities)
+  \item $\mathbf{u}_k^{(n)} \in \mathbb{R}^3$: Control input (xyz-accelerations)
+  \item $\Delta_t$: Control time interval
+  \item $\mathbf{C} = \mathbf{I}_6$: Observation matrix
+  \item $\mathbf{n}_{k+1}^{(n)} \sim \mathcal{N}(0, \sigma_n^2)$: Observation noise
+
+  \medskip
+  \item Obtained accelerations are converted to roll, pitch, yaw rates, and motor forces locally within each UAV
+  \item UAVs coordinate with each other under this dynamic framework
+\end{itemize}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\begin{frame}{\bf Collision Avoidance}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/Collision Avoidance.pdf} % 请替换为您的图片文件名
+    \caption{Illustration of UAV System Model.}
+\end{figure}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{\bf Communication for UPA}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/Communication for UPA.pdf} % 请替换为您的图片文件名
+    \caption{Illustration of Communication for UPA.}
+\end{figure}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{frame}{\bf Sensing for UPA}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/Sensing for UPA.pdf} % 请替换为您的图片文件名
+    \caption{Illustration of Sensing for UPA.}
+\end{figure}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Collision Avoidance Illustration}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/Collision Avoidance Illustration.pdf} % 请替换为您的图片文件名
+    \caption{Illustration of Collision Avoidance.}
+\end{figure}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Asymmetric Model}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/Asymmetric Model.pdf} % 请替换为您的图片文件名
+    \caption{Illustration of Asymmetric Model.}
+\end{figure}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Relay Communication}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/Relay Communication.pdf} % 请替换为您的图片文件名
+    \caption{Illustration of Relay Communication.}
+\end{figure}
+
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}{\bf Virtual MIMO}
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figures/Virtual MIMO.pdf} % 请替换为您的图片文件名
+    \caption{Illustration of Virtual MIMO.}
+\end{figure}
+
+\end{frame}
+
+
+
+
+
+
+
+\end{document}
